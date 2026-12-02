@@ -18,7 +18,7 @@ export interface SocialChannel {
   name: string;
   label: string;
   href: string;
-  status: string; // e.g. "Active", "To be confirmed"
+  status: string;
   isConfirmed: boolean;
   username?: string;
 }
@@ -36,12 +36,18 @@ export interface StudioLocation {
   embedMapSrc: string;
 }
 
+export interface PhoneNumber {
+  display: string;
+  telHref: string;
+}
+
 export interface ContactInfo {
   phone: {
     primary: string;
     display: string;
     telHref: string;
     note: string;
+    numbers: PhoneNumber[];
   };
   whatsapp: {
     number: string;
@@ -79,18 +85,28 @@ export interface ContactInfo {
 export const CONTACT_DATA: ContactInfo = {
   // Direct Phone Contacts
   phone: {
-    primary: "+91 98100 00000",
-    display: "+91 98100 00000",
-    telHref: "tel:+919810000000",
-    note: "Mon – Sat, 10:00 AM – 7:00 PM IST",
+    primary: "+91 97170 46432",
+    display: "+91 97170 46432",
+    telHref: "tel:+919717046432",
+    note: "Call us for project enquiries and consultations.",
+    numbers: [
+      {
+        display: "+91 97170 46432",
+        telHref: "tel:+919717046432",
+      },
+      {
+        display: "+91 98997 28882",
+        telHref: "tel:+919899728882",
+      },
+    ],
   },
 
   // WhatsApp Messaging
   whatsapp: {
-    number: "+91 98100 00000",
-    display: "+91 98100 00000",
-    chatHref: "https://wa.me/919810000000",
-    note: "Direct chat for consultations & appointments",
+    number: "+91 98997 28882",
+    display: "+91 98997 28882",
+    chatHref: "https://wa.me/919899728882",
+    note: "Direct WhatsApp chat for consultations and appointments.",
   },
 
   // Studio Email Inquiries
@@ -111,50 +127,45 @@ export const CONTACT_DATA: ContactInfo = {
     hoursWeekday: "Monday – Saturday: 10:00 AM – 7:00 PM",
     hoursWeekend: "Sunday: Closed (Site Visits By Pre-Appointment Only)",
     googleMapsUrl: "https://maps.google.com/?q=New+Delhi,+Delhi,+India",
-    embedMapSrc: "https://maps.google.com/maps?q=New+Delhi,+Delhi,+India&t=&z=12&ie=UTF8&iwloc=&output=embed",
+    embedMapSrc:
+      "https://maps.google.com/maps?q=New+Delhi,+Delhi,+India&t=&z=12&ie=UTF8&iwloc=&output=embed",
   },
 
   // Project Scope & Execution Coverage
   scope: {
     title: "Project Scope",
     summary: "Delhi NCR & Pan-India Execution",
-    description: "We handle on-site spatial evaluations across Delhi NCR, with pan-India execution capability for bespoke residential and commercial developments.",
+    description:
+      "We handle on-site spatial evaluations across Delhi NCR, with pan-India execution capability for bespoke residential and commercial developments.",
     note: "Residential & Commercial Turnkey",
   },
 
-  // Social & Messaging Channels
+  // Official Social & Messaging Channels
   social: {
-    notice: "Official links will be activated once verified business channels are finalized.",
+    notice: "Connect with Vandevi Infrastructure through our official social media channels.",
     channels: [
       {
         name: "WhatsApp",
         label: "Chat with us on WhatsApp",
-        href: "https://wa.me/919810000000",
+        href: "https://wa.me/919899728882",
         status: "Active",
         isConfirmed: true,
-        username: "+91 98100 00000",
+        username: "+91 98997 28882",
       },
       {
         name: "Instagram",
         label: "Follow us on Instagram",
-        href: "https://instagram.com",
-        status: "To be confirmed",
-        isConfirmed: false,
-        username: "@vandevi.infrastructure",
+        href: "https://instagram.com/VANDEVI_INFRASTRUCTURE_DESIGN",
+        status: "Active",
+        isConfirmed: true,
+        username: "@VANDEVI_INFRASTRUCTURE_DESIGN",
       },
       {
         name: "Facebook",
         label: "Connect with us on Facebook",
-        href: "https://facebook.com",
-        status: "To be confirmed",
-        isConfirmed: false,
-      },
-      {
-        name: "LinkedIn",
-        label: "Follow us on LinkedIn",
-        href: "https://linkedin.com",
-        status: "To be confirmed",
-        isConfirmed: false,
+        href: "https://www.facebook.com/vandeviinfrastructure",
+        status: "Active",
+        isConfirmed: true,
       },
     ],
   },
@@ -165,7 +176,8 @@ export const CONTACT_DATA: ContactInfo = {
     shortName: "Vandevi",
     tagline: "Interior & Furniture Design",
     slogan: "Designing Spaces. Creating Experiences.",
-    philosophy: "Thoughtfully designed spaces for the way people live and work. Transforming houses, workplaces, and commercial environments through refined materials and functional aesthetics.",
+    philosophy:
+      "Thoughtfully designed spaces for the way people live and work. Transforming houses, workplaces, and commercial environments through refined materials and functional aesthetics.",
     copyrightYear: 2026,
     copyrightText: "© 2026 Vandevi Infrastructure. All rights reserved.",
   },
